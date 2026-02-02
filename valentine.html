@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd1dc, #ffb6c1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Comic Sans MS', 'Poppins', cursive;
+  overflow: hidden;
+}
+
+.container { text-align: center; }
+
+h1 {
+  font-size: 4.2rem;
+  color: #ff1e56;
+  margin-bottom: 40px;
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.buttons {
+  position: relative;
+  height: 220px;
+}
+
+button {
+  padding: 20px 45px;
+  font-size: 1.8rem;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+  box-shadow: 0 10px 25px rgba(255,77,109,0.6);
+}
+
+#noBtn {
+  background: white;
+  color: #ff4d6d;
+  position: absolute;
+  left: 55%;
+}
+
+.celebrate {
+  display: none;
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.celebrate h2 {
+  font-size: 3.8rem;
+  color: #ff1e56;
+}
+
+.gif {
+  width: 220px;
+  border-radius: 20px;
+  margin: 10px;
+}
+
+.heart {
+  position: fixed;
+  top: -20px;
+  font-size: 30px;
+  animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+  <h1>Will you be my Valentine,<br>Poonam 💖 Mommy? 💕💞</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💘💍</button>
+    <button id="noBtn">NO 😤</button>
+  </div>
+</div>
+
+<div class="container celebrate" id="celebration">
+  <h2>AWESOME BABYYY!! 💘🥰💖</h2>
+  <p style="font-size:2.4rem;">Poonam, I found my forever 💞🫶💍</p>
+
+  <img class="gif" src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif">
+  <img class="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+  <img class="gif" src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif">
+</div>
+
+<audio id="song">
+  <source src="until-i-found-you.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const main = document.getElementById("main");
+const celebration = document.getElementById("celebration");
+const song = document.getElementById("song");
+
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - 150);
+  const y = Math.random() * (window.innerHeight - 150);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+yesBtn.addEventListener("click", () => {
+  main.style.display = "none";
+  celebration.style.display = "block";
+  song.play();
+  startHearts();
+});
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖💘💞💕";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 180);
+}
+</script>
+
+</body>
+</html>
